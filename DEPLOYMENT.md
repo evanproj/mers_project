@@ -2,18 +2,16 @@
 
 The GitHub repository for this project is
 <https://github.com/evanproj/mers_project>. The root-level `render.yaml`
-describes one Render web service. It connects to an existing Render PostgreSQL
-database using environment variables configured in the Render dashboard.
+describes one Render web service and connects it to the existing `jvh-db`
+Render PostgreSQL database using Blueprint database references.
 
 ## Deploy with Render
 
 1. Push the project to the repository's `main` branch.
 2. In Render, choose **New > Blueprint**, connect the GitHub repository, and
    apply the Blueprint.
-3. Configure `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, and `DB_PORT` for
-   the web service using the existing database's connection details. Keep
-   credentials out of GitHub. The web service should be in the same region as
-   the database so it can use the internal hostname.
+3. The Blueprint supplies the database settings from `jvh-db`; the web service
+   and database should remain in the same region to use the internal hostname.
 4. Wait for the web service to finish deploying. The first free web-service
    request may take about a minute after inactivity.
 

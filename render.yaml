@@ -13,12 +13,22 @@ services:
       - key: DEBUG
         value: "False"
       - key: DB_NAME
-        sync: false
+        fromDatabase:
+          name: jvh-db
+          property: database
       - key: DB_USER
-        sync: false
+        fromDatabase:
+          name: jvh-db
+          property: user
       - key: DB_PASSWORD
-        sync: false
+        fromDatabase:
+          name: jvh-db
+          property: password
       - key: DB_HOST
-        sync: false
+        fromDatabase:
+          name: jvh-db
+          property: host
       - key: DB_PORT
-        sync: false
+        fromDatabase:
+          name: jvh-db
+          property: port
