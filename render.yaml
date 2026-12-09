@@ -1,0 +1,41 @@
+databases:
+  - name: mers-postgres
+    plan: free
+    region: singapore
+    databaseName: mers_django
+    user: mers_django
+
+services:
+  - type: web
+    name: mers-django
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt && cd student_information_system && python manage.py collectstatic --noinput && python manage.py migrate --noinput
+    startCommand: cd student_information_system && gunicorn student_information_system.wsgi:application --bind 0.0.0.0:$PORT --workers 1
+    healthCheckPath: /
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: DB_NAME
+        fromDatabase:
+          name: mers-postgres
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: mers-postgres
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: mers-postgres
+          property: password
+      - key: DB_HOST
+        fromDatabase:
+          name: mers-postgres
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: mers-postgres
+          property: port
